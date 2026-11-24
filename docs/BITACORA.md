@@ -24,6 +24,14 @@ Daniel Alejandro Henao 1114150552 · Plataforma: Docker + Compose · Lenguaje: P
 - Dudas sobre la implementación sobre docker compose
 - Lectura rigurosa y configuración del mismo
 
+## Sesión 5 23-11-2026 4h
 
-Se usó Claude AI en la Fase 1 para:
-- sugerir fuentes (RFC, W3C, MDN, documentación de Docker).
+- Se hicieron las pruebas pertinentes en el lanzamiento del docker
+- Hubieron problemas de permisos para el compose y el levantamiento y consecuente comunicación de los nodos
+- Se solucionó añadiendo RUN chmod -R a+rX al dockerfile para asegurar que pueda leer el código.
+
+Se usó Claude AI en el camino al primer control para:
+- Sugerir fuentes (RFC, W3C, MDN, documentación de Docker).
+- Generación de código a raíz de la documentación y metodología asignada, asegurando el uso correcto.
+- Creación de las pruebas y posibles casos de error en ellos.
+- Recomendación en el problema de la sesión 5.

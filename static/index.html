@@ -1,6 +1,82 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><title>Mensajero WebRTC</title></head>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mensajero WebRTC</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
 <body>
-  <h1>Mensajero WebRTC</h1>
-  <p>Estado del nodo: <a href="/status">/status</a></p>
-</body></html>
+
+<!-- ============ Pantalla de ingreso ============ -->
+<section id="login">
+  <form id="login-form" autocomplete="off">
+    <h1>Mensajero WebRTC</h1>
+    <p class="muted">Universidad Tecnológica de Pereira · Sistemas Distribuidos</p>
+    <label for="user">Usuario</label>
+    <input id="user" maxlength="32" pattern="[A-Za-z0-9_\-]{1,32}" required autofocus placeholder="Danny">
+    <button type="submit" class="primary">Conectar</button>
+    <p id="login-error" role="alert"></p>
+  </form>
+</section>
+
+<!-- ============ Aplicación ============ -->
+<div id="app" hidden>
+  <header>
+    <strong>Mensajero WebRTC</strong>
+    <span id="who" class="pill"></span>
+    <span id="node-badge" class="pill"></span>
+    <span id="conn-state" class="pill">Sin conexión directa</span>
+  </header>
+
+  <main>
+    <section id="stage">
+      <div id="video-wrap">
+        <video id="remote" autoplay playsinline></video>
+        <video id="local" autoplay playsinline muted></video>
+        <div id="video-empty">Sin llamada. Elige un usuario y pulsa «Llamar».</div>
+        <div id="incoming" hidden>
+          <p><strong id="incoming-name"></strong> te está llamando</p>
+          <div>
+            <button id="btn-accept" class="primary">Aceptar</button>
+            <button id="btn-reject" class="danger">Rechazar</button>
+          </div>
+        </div>
+      </div>
+      <div id="controls">
+        <button id="btn-call" class="primary" disabled>📞 Llamar</button>
+        <button id="btn-hangup" class="danger" disabled>⏹ Colgar</button>
+        <button id="btn-mic" disabled>🎤 Silenciar micrófono</button>
+        <button id="btn-cam" disabled>📷 Apagar cámara</button>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div class="card">
+        <h2>Usuarios conectados</h2>
+        <ul id="users"></ul>
+        <p id="users-empty" class="muted">Nadie más está conectado.</p>
+      </div>
+
+      <div class="card" id="chat-box">
+        <h2>Chat <span id="peer-status" class="pill"></span></h2>
+        <div id="messages" aria-live="polite"></div>
+        <form id="chat-form" autocomplete="off">
+          <input id="chat-input" placeholder="Escribe un mensaje…" disabled>
+          <button id="chat-send" type="submit" disabled>Enviar</button>
+        </form>
+        <div id="files-bar">
+          <label id="file-label" class="btn disabled" for="file-input">📎 Enviar archivo</label>
+          <input type="file" id="file-input" multiple hidden disabled>
+        </div>
+        <div id="transfers"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toasts" aria-live="assertive"></div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

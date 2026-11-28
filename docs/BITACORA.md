@@ -3,7 +3,7 @@
 Daniel Alejandro Henao 1114150552 · Plataforma: Docker + Compose · Lenguaje: Python · Interfaz: HTML + CSS + JS
 
 
-## Sesión 1 · 16-11-2026 · 2 h
+## Sesión 1 · 16-11-2026 · 2h
 
 - Se realizó la lectura de la guía del laboratorio y decisión de plataforma (Docker) y lenguaje (Python).
 - Dudas sobre la implementación del uso de cámara en Docker.
@@ -30,8 +30,16 @@ Daniel Alejandro Henao 1114150552 · Plataforma: Docker + Compose · Lenguaje: P
 - Hubieron problemas de permisos para el compose y el levantamiento y consecuente comunicación de los nodos
 - Se solucionó añadiendo RUN chmod -R a+rX al dockerfile para asegurar que pueda leer el código.
 
-Se usó Claude AI en el camino al primer control para:
+## Sesión 6 28-11-2026 5h
+
+- Se realizó la interfaz en JS con sus componentes en index.html
+- La principal duda y problema era probar sobre el mismo navegador las conexiones y activar las cámaras
+- Se resolvió realmente usando dos navegadores distintos, Firefox y el navegador incluído en VSCode
+
+
+Se usó Claude AI para:
 - Sugerir fuentes (RFC, W3C, MDN, documentación de Docker).
 - Generación de código a raíz de la documentación y metodología asignada, asegurando el uso correcto.
 - Creación de las pruebas y posibles casos de error en ellos.
 - Recomendación en el problema de la sesión 5.
+- Planteamiento de la interfaz en JS basada en sketches realizados.
